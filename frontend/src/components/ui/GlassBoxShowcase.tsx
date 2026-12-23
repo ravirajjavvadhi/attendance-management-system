@@ -97,18 +97,18 @@ function AttendanceMockup() {
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4 text-[#140d09]">
+    <div className="h-full flex flex-col justify-between gap-4 text-[#162419]">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#c2410c] font-bold">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#356021] font-bold">
             Period 03 · Data Structures
           </div>
           <div className="font-[family-name:var(--font-display)] text-xl font-bold mt-0.5">
             II-I CSE · Section G
           </div>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#140d09] text-white text-[10px] font-mono font-semibold">
-          <Lock className="w-3 h-3 text-[#ff7a2f]" />
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#162419] text-[#faf5e8] text-[10px] font-mono font-semibold">
+          <Lock className="w-3 h-3 text-[#93c572]" />
           ORDER LOCKED
         </div>
       </div>
@@ -117,14 +117,14 @@ function AttendanceMockup() {
         {rows.map((r, i) => (
           <div
             key={r.roll}
-            className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-white/85 border border-orange-200/70 shadow-sm"
+            className="flex items-center justify-between gap-3 px-3.5 py-2.5 rounded-2xl bg-[#faf5e8]/88 border border-[#cce4b8]/70 shadow-sm"
           >
             <div className="flex items-center gap-3 min-w-0">
-              <span className="w-6 h-6 rounded-lg bg-orange-100 text-[#c2410c] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
+              <span className="w-6 h-6 rounded-lg bg-[#e5f0d6] text-[#356021] font-mono text-[10px] font-bold flex items-center justify-center shrink-0">
                 0{i + 1}
               </span>
               <div className="min-w-0">
-                <div className="font-mono text-[11px] font-bold text-[#140d09]">
+                <div className="font-mono text-[11px] font-bold text-[#162419]">
                   {r.roll}
                 </div>
                 <div className="text-[10px] text-stone-500 truncate">{r.name}</div>
@@ -141,9 +141,9 @@ function AttendanceMockup() {
               <span
                 className={`w-8 h-7 rounded-xl text-[11px] font-bold flex items-center justify-center shadow-sm ${
                   r.status === "P"
-                    ? "bg-gradient-to-br from-[#ff6a26] to-[#ea580c] text-white"
+                    ? "bg-gradient-to-br from-[#6ea84b] to-[#508434] text-[#faf5e8]"
                     : r.status === "OD"
-                    ? "bg-[#140d09] text-orange-300"
+                    ? "bg-[#162419] text-[#b6de96]"
                     : "bg-red-100 text-red-700 border border-red-300"
                 }`}
               >
@@ -154,12 +154,12 @@ function AttendanceMockup() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-[#140d09] text-white text-xs">
-        <span className="flex items-center gap-2 text-orange-200 font-medium">
-          <CheckCircle2 className="w-4 h-4 text-[#ff6a26]" />
+      <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-[#162419] text-[#faf5e8] text-xs">
+        <span className="flex items-center gap-2 text-[#d5e8be] font-medium">
+          <CheckCircle2 className="w-4 h-4 text-[#6ea84b]" />
           58 / 62 Present · Ready to lock
         </span>
-        <span className="px-3 py-1 rounded-full bg-[#ff5a1f] font-bold text-[10px] uppercase tracking-wider">
+        <span className="px-3 py-1 rounded-full bg-[#7ab456] font-bold text-[10px] uppercase tracking-wider">
           Submit
         </span>
       </div>
@@ -177,20 +177,20 @@ function LedgerMockup() {
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-3.5 text-[#140d09]">
+    <div className="h-full flex flex-col justify-between gap-3.5 text-[#162419]">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <span className="px-2.5 py-1 rounded-full bg-orange-100 text-[#c2410c] text-[10px] font-bold font-mono">
+          <span className="px-2.5 py-1 rounded-full bg-[#e5f0d6] text-[#356021] text-[10px] font-bold font-mono">
             CSE
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-orange-100 text-[#c2410c] text-[10px] font-bold font-mono">
+          <span className="px-2.5 py-1 rounded-full bg-[#e5f0d6] text-[#356021] text-[10px] font-bold font-mono">
             II-I YEAR
           </span>
-          <span className="px-2.5 py-1 rounded-full bg-[#140d09] text-white text-[10px] font-bold font-mono">
+          <span className="px-2.5 py-1 rounded-full bg-[#162419] text-[#faf5e8] text-[10px] font-bold font-mono">
             SEC - G
           </span>
         </div>
-        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#ff6a26] to-[#ea580c] text-white text-[10px] font-bold uppercase tracking-wider shadow-md">
+        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-gradient-to-r from-[#6ea84b] to-[#508434] text-[#faf5e8] text-[10px] font-bold uppercase tracking-wider shadow-md">
           <Printer className="w-3 h-3" /> Print PDF
         </div>
       </div>
@@ -221,7 +221,7 @@ function LedgerMockup() {
                   )
                 )}
               </tr>
-              <tr className="bg-orange-50 font-bold">
+              <tr className="bg-[#f5f2e4] font-bold">
                 <td colSpan={3} className="border border-black px-1.5 py-1 text-right">
                   TOTAL NO. OF CLASS
                 </td>
@@ -260,10 +260,10 @@ function LedgerMockup() {
 
       <div className="flex items-center justify-between text-[11px] font-medium text-stone-600">
         <span className="flex items-center gap-1.5">
-          <FileText className="w-3.5 h-3.5 text-[#ea580c]" />
+          <FileText className="w-3.5 h-3.5 text-[#508434]" />
           Crisp white formal table · Zero dark bleed
         </span>
-        <span className="font-mono font-bold text-[#c2410c]">A4 READY</span>
+        <span className="font-mono font-bold text-[#356021]">A4 READY</span>
       </div>
     </div>
   );
@@ -278,17 +278,17 @@ function FacultyMockup() {
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4 text-[#140d09]">
+    <div className="h-full flex flex-col justify-between gap-4 text-[#162419]">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#c2410c] font-bold">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#356021] font-bold">
             Faculty Desk
           </div>
           <div className="font-[family-name:var(--font-display)] text-xl font-bold mt-0.5">
             Today&apos;s Teaching Timeline
           </div>
         </div>
-        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#ff6a26] to-[#ea580c] text-white flex items-center justify-center shadow-lg">
+        <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#6ea84b] to-[#508434] text-[#faf5e8] flex items-center justify-center shadow-lg">
           <Clock className="w-5 h-5" />
         </div>
       </div>
@@ -299,16 +299,16 @@ function FacultyMockup() {
             key={s.time}
             className={`flex items-center justify-between p-3.5 rounded-2xl border transition-all ${
               s.state === "LIVE"
-                ? "bg-[#140d09] text-white border-orange-500/60 shadow-[0_14px_34px_-12px_rgba(255,90,31,0.55)]"
-                : "bg-white/85 border-orange-200/70 text-[#140d09]"
+                ? "bg-[#162419] text-[#faf5e8] border-[#74ac52]/60 shadow-[0_14px_34px_-12px_rgba(132,190,96,0.55)]"
+                : "bg-[#faf5e8]/88 border-[#cce4b8]/70 text-[#162419]"
             }`}
           >
             <div className="flex items-center gap-3.5">
               <div
                 className={`font-mono text-xs font-bold px-2.5 py-1.5 rounded-xl ${
                   s.state === "LIVE"
-                    ? "bg-[#ff5a1f] text-white"
-                    : "bg-orange-100 text-[#c2410c]"
+                    ? "bg-[#7ab456] text-[#faf5e8]"
+                    : "bg-[#e5f0d6] text-[#356021]"
                 }`}
               >
                 {s.time}
@@ -317,7 +317,7 @@ function FacultyMockup() {
                 <div className="text-sm font-bold">{s.subject}</div>
                 <div
                   className={`text-[11px] font-mono ${
-                    s.state === "LIVE" ? "text-orange-200/80" : "text-stone-500"
+                    s.state === "LIVE" ? "text-[#cce4b8]/80" : "text-stone-500"
                   }`}
                 >
                   {s.sec}
@@ -329,7 +329,7 @@ function FacultyMockup() {
                 s.state === "DONE"
                   ? "bg-emerald-100 text-emerald-700"
                   : s.state === "LIVE"
-                  ? "bg-orange-500/25 text-orange-300 border border-orange-400/40"
+                  ? "bg-[#74ac52]/25 text-[#b6de96] border border-[#93c572]/40"
                   : "bg-stone-100 text-stone-500"
               }`}
             >
@@ -347,12 +347,12 @@ function FacultyMockup() {
         ].map((stat) => (
           <div
             key={stat.k}
-            className="rounded-xl bg-white/80 border border-orange-200/60 p-2.5 text-center"
+            className="rounded-xl bg-[#faf5e8]/84 border border-[#cce4b8]/60 p-2.5 text-center"
           >
             <div className="text-[10px] font-mono uppercase text-stone-500">
               {stat.k}
             </div>
-            <div className="font-[family-name:var(--font-display)] text-base font-bold text-[#140d09]">
+            <div className="font-[family-name:var(--font-display)] text-base font-bold text-[#162419]">
               {stat.v}
             </div>
           </div>
@@ -372,28 +372,28 @@ function AnalyticsMockup() {
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4 text-[#140d09]">
+    <div className="h-full flex flex-col justify-between gap-4 text-[#162419]">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#c2410c] font-bold">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#356021] font-bold">
             AI Risk Engine
           </div>
           <div className="font-[family-name:var(--font-display)] text-xl font-bold mt-0.5">
             Department Health &amp; Forecast
           </div>
         </div>
-        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-100 text-[#c2410c] text-[10px] font-bold font-mono">
+        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#e5f0d6] text-[#356021] text-[10px] font-bold font-mono">
           <Sparkles className="w-3 h-3" /> PREDICTIVE
         </span>
       </div>
 
       {/* Department Bars */}
-      <div className="rounded-2xl bg-[#140d09] p-4 text-white border border-orange-500/30 space-y-3 flex-1 flex flex-col justify-center">
+      <div className="rounded-2xl bg-[#162419] p-4 text-[#faf5e8] border border-[#74ac52]/30 space-y-3 flex-1 flex flex-col justify-center">
         {depts.map((d) => (
           <div key={d.name} className="space-y-1">
             <div className="flex justify-between text-[11px] font-mono">
-              <span className="font-bold text-orange-100">{d.name}</span>
-              <span className={d.val < 80 ? "text-amber-300 font-bold" : "text-orange-300"}>
+              <span className="font-bold text-[#eaf3dd]">{d.name}</span>
+              <span className={d.val < 80 ? "text-[#e5efc4] font-bold" : "text-[#b6de96]"}>
                 {d.val}%
               </span>
             </div>
@@ -402,10 +402,10 @@ function AnalyticsMockup() {
                 style={{ width: `${d.val}%` }}
                 className={`h-full rounded-full ${
                   d.val >= 90
-                    ? "bg-gradient-to-r from-[#ff5a1f] to-[#ffae75]"
+                    ? "bg-gradient-to-r from-[#7ab456] to-[#c7e8af]"
                     : d.val >= 80
-                    ? "bg-gradient-to-r from-[#ea580c] to-[#fb923c]"
-                    : "bg-gradient-to-r from-amber-500 to-yellow-300"
+                    ? "bg-gradient-to-r from-[#508434] to-[#93c572]"
+                    : "bg-gradient-to-r from-[#9cc46a] to-[#f0edbe]"
                 }`}
               />
             </div>
@@ -422,10 +422,10 @@ function AnalyticsMockup() {
             <div className="text-[10px] text-red-600">Below 75% threshold</div>
           </div>
         </div>
-        <div className="rounded-2xl bg-white/85 border border-orange-200 p-3 flex items-start gap-2.5">
-          <TrendingUp className="w-4 h-4 text-[#ea580c] shrink-0 mt-0.5" />
+        <div className="rounded-2xl bg-[#faf5e8]/88 border border-[#c7dfb0] p-3 flex items-start gap-2.5">
+          <TrendingUp className="w-4 h-4 text-[#508434] shrink-0 mt-0.5" />
           <div>
-            <div className="text-xs font-bold text-[#140d09]">+4.6% Lift</div>
+            <div className="text-xs font-bold text-[#162419]">+4.6% Lift</div>
             <div className="text-[10px] text-stone-500">After SMS alerts</div>
           </div>
         </div>
@@ -457,17 +457,17 @@ function ParentMockup() {
   ];
 
   return (
-    <div className="h-full flex flex-col justify-between gap-4 text-[#140d09]">
+    <div className="h-full flex flex-col justify-between gap-4 text-[#162419]">
       <div className="flex items-center justify-between">
         <div>
-          <div className="text-[10px] font-mono uppercase tracking-widest text-[#c2410c] font-bold">
+          <div className="text-[10px] font-mono uppercase tracking-widest text-[#356021] font-bold">
             Live Notification Stream
           </div>
           <div className="font-[family-name:var(--font-display)] text-xl font-bold mt-0.5">
             Parent App &amp; SMS Gateway
           </div>
         </div>
-        <div className="w-10 h-10 rounded-2xl bg-[#140d09] text-[#ff7a2f] flex items-center justify-center shadow-lg">
+        <div className="w-10 h-10 rounded-2xl bg-[#162419] text-[#93c572] flex items-center justify-center shadow-lg">
           <Bell className="w-5 h-5" />
         </div>
       </div>
@@ -476,21 +476,21 @@ function ParentMockup() {
         {alerts.map((a) => (
           <div
             key={a.title}
-            className="rounded-2xl bg-white/90 border border-orange-200/80 p-3.5 shadow-sm flex items-start justify-between gap-3"
+            className="rounded-2xl bg-[#faf5e8]/92 border border-[#cce4b8]/80 p-3.5 shadow-sm flex items-start justify-between gap-3"
           >
             <div className="flex items-start gap-3">
-              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff6a26] to-[#ea580c] text-white flex items-center justify-center shrink-0 mt-0.5">
+              <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#6ea84b] to-[#508434] text-[#faf5e8] flex items-center justify-center shrink-0 mt-0.5">
                 <Send className="w-3.5 h-3.5" />
               </span>
               <div>
-                <div className="text-xs font-bold text-[#140d09]">{a.title}</div>
+                <div className="text-xs font-bold text-[#162419]">{a.title}</div>
                 <div className="text-[11px] text-stone-600 mt-0.5 leading-snug">
                   {a.body}
                 </div>
               </div>
             </div>
             <div className="text-right shrink-0">
-              <span className="inline-block px-2 py-0.5 rounded-full bg-orange-100 text-[#c2410c] text-[9px] font-mono font-bold">
+              <span className="inline-block px-2 py-0.5 rounded-full bg-[#e5f0d6] text-[#356021] text-[9px] font-mono font-bold">
                 {a.tag}
               </span>
               <div className="text-[9px] font-mono text-stone-400 mt-1">{a.time}</div>
@@ -499,7 +499,7 @@ function ParentMockup() {
         ))}
       </div>
 
-      <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gradient-to-r from-[#ff6a26] to-[#c2410c] text-white text-xs font-semibold shadow-lg">
+      <div className="flex items-center justify-between px-4 py-3 rounded-2xl bg-gradient-to-r from-[#6ea84b] to-[#356021] text-[#faf5e8] text-xs font-semibold shadow-lg">
         <span className="flex items-center gap-2">
           <ShieldCheck className="w-4 h-4" />
           99.4% Gateway Delivery Rate
@@ -723,17 +723,17 @@ function NarrativeSlide({
       style={{ opacity, x }}
       className="absolute inset-0 flex flex-col justify-center will-change-transform pointer-events-none"
     >
-      <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-orange-500/15 border border-orange-400/35 text-orange-300 text-[11px] font-mono font-bold uppercase tracking-[0.2em] mb-5">
+      <div className="inline-flex items-center gap-2 self-start px-3.5 py-1.5 rounded-full bg-[#74ac52]/15 border border-[#93c572]/35 text-[#b6de96] text-[11px] font-mono font-bold uppercase tracking-[0.2em] mb-5">
         <span>{mod.index}</span>
         <span className="opacity-50">/</span>
         <span>{mod.eyebrow}</span>
       </div>
 
-      <h3 className="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.035em] leading-[0.98] text-white mb-5">
+      <h3 className="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl xl:text-6xl tracking-[-0.035em] leading-[0.98] text-[#faf5e8] mb-5">
         {mod.title}
       </h3>
 
-      <p className="text-base sm:text-lg text-zinc-300 leading-relaxed max-w-lg mb-7">
+      <p className="text-base sm:text-lg text-[#dce3d2] leading-relaxed max-w-lg mb-7">
         {mod.subtitle}
       </p>
 
@@ -741,14 +741,14 @@ function NarrativeSlide({
         {mod.highlights.map((h) => (
           <span
             key={h}
-            className="px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/15 text-xs font-medium text-white"
+            className="px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/15 text-xs font-medium text-[#faf5e8]"
           >
             {h}
           </span>
         ))}
       </div>
 
-      <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#ff8c52]">
+      <div className="inline-flex items-center gap-2 text-xs font-mono font-bold uppercase tracking-widest text-[#b2dc94]">
         <span>{mod.accentLabel}</span>
         <ArrowRight className="w-3.5 h-3.5" />
       </div>
@@ -796,23 +796,23 @@ export default function GlassBoxShowcase() {
           {/* Top Chapter Rail */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-[#ff6a26] to-[#ea580c] text-white shadow-[0_0_24px_rgba(255,90,31,0.5)]">
+              <span className="font-mono text-xs font-bold px-3 py-1 rounded-full bg-gradient-to-r from-[#6ea84b] to-[#508434] text-[#faf5e8] shadow-[0_0_24px_rgba(132,190,96,0.5)]">
                 0{activeIndex + 1} / 0{STAGE_MODULES.length}
               </span>
-              <span className="text-xs font-mono uppercase tracking-[0.2em] text-orange-200/85">
+              <span className="text-xs font-mono uppercase tracking-[0.2em] text-[#cce4b8]/85">
                 Scroll to slide inside the glass box
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-[#120b08]/85 border border-white/12 rounded-full p-1">
+            <div className="flex flex-wrap items-center gap-1.5 bg-[#131f15]/85 border border-white/12 rounded-full p-1">
               {STAGE_MODULES.map((m, idx) => (
                 <button
                   key={m.id}
                   onClick={() => jumpToModule(idx)}
                   className={`px-3 py-1.5 rounded-full text-[11px] font-semibold transition-all cursor-pointer ${
                     activeIndex === idx
-                      ? "bg-white text-[#140d09] shadow-md"
-                      : "text-zinc-300 hover:text-white"
+                      ? "bg-[#faf5e8] text-[#162419] shadow-md"
+                      : "text-[#dce3d2] hover:text-[#faf5e8]"
                   }`}
                 >
                   {m.index} · {m.title.split(" ")[0]}
@@ -843,23 +843,23 @@ export default function GlassBoxShowcase() {
                 className="absolute -inset-8 rounded-[3rem] pointer-events-none"
                 style={{
                   background:
-                    "radial-gradient(circle, rgba(255,90,31,0.34) 0%, rgba(255,140,66,0.12) 45%, transparent 72%)",
+                    "radial-gradient(circle, rgba(132,190,96,0.34) 0%, rgba(178,220,148,0.12) 45%, transparent 72%)",
                 }}
               />
 
               {/* Frosted White + Orange Glass Box Frame */}
-              <div className="relative rounded-[2.2rem] glass-white overflow-hidden border-2 border-white/85 contain-layer">
+              <div className="relative rounded-[2.2rem] glass-white overflow-hidden border-2 border-[#faf5e8]/85 contain-layer">
                 {/* Chrome Top Bar */}
-                <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 bg-gradient-to-r from-white/80 via-orange-50/70 to-white/80 border-b border-orange-950/10">
+                <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 bg-gradient-to-r from-white/80 via-[#f5f2e4]/70 to-white/80 border-b border-emerald-950/15">
                   <div className="flex items-center gap-2">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#ff5a1f]" />
-                    <span className="w-2.5 h-2.5 rounded-full bg-amber-400" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#7ab456]" />
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#d9e5ad]" />
                     <span className="w-2.5 h-2.5 rounded-full bg-stone-300" />
                   </div>
                   <div className="text-[10px] font-mono font-bold uppercase tracking-[0.22em] text-stone-600">
                     EduFlow Glass Stage · {STAGE_MODULES[activeIndex].title}
                   </div>
-                  <div className="text-[10px] font-mono font-bold text-[#ea580c]">
+                  <div className="text-[10px] font-mono font-bold text-[#508434]">
                     LIVE
                   </div>
                 </div>
@@ -877,10 +877,10 @@ export default function GlassBoxShowcase() {
                 </div>
 
                 {/* Bottom Molten Progress Rail */}
-                <div className="h-1.5 w-full bg-orange-950/10">
+                <div className="h-1.5 w-full bg-emerald-950/15">
                   <motion.div
                     style={{ scaleX: barScaleX, transformOrigin: "0% 50%" }}
-                    className="h-full w-full bg-gradient-to-r from-[#ff9b63] via-[#ff5a1f] to-[#b43b0b]"
+                    className="h-full w-full bg-gradient-to-r from-[#b9e19c] via-[#7ab456] to-[#294d18]"
                   />
                 </div>
               </div>

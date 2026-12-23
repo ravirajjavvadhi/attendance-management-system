@@ -27,7 +27,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="font-sans antialiased bg-[#060505] text-white">
+      <body className="font-sans antialiased bg-[#070b08] text-[#faf5e8]">
         <NextAuthProvider>{children}</NextAuthProvider>
       </body>
     </html>

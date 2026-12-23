@@ -29,15 +29,15 @@ export default function Scene() {
   }, []);
 
   return (
-    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#060505]">
+    <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#070b08]">
       {/* Ultra-Fast Pure Radial Gradient Ambient Lighting (NO heavy filter: blur(140px)!) */}
       <div
         className="absolute inset-0"
         style={{
           backgroundImage: [
-            "radial-gradient(58vw 58vw at 12% 8%, rgba(255, 90, 31, 0.36) 0%, rgba(194, 65, 12, 0.14) 40%, transparent 72%)",
-            "radial-gradient(50vw 50vw at 92% 42%, rgba(255, 138, 66, 0.24) 0%, rgba(255, 255, 255, 0.06) 44%, transparent 72%)",
-            "radial-gradient(52vw 52vw at 48% 96%, rgba(255, 90, 31, 0.24) 0%, transparent 68%)",
+            "radial-gradient(58vw 58vw at 12% 8%, rgba(132, 190, 96, 0.36) 0%, rgba(63, 111, 40, 0.14) 40%, transparent 72%)",
+            "radial-gradient(50vw 50vw at 92% 42%, rgba(178, 220, 148, 0.24) 0%, rgba(255, 255, 255, 0.06) 44%, transparent 72%)",
+            "radial-gradient(52vw 52vw at 48% 96%, rgba(132, 190, 96, 0.24) 0%, transparent 68%)",
           ].join(", "),
         }}
       />
@@ -57,9 +57,9 @@ export default function Scene() {
           toneMapping: THREE.ACESFilmicToneMapping,
         }}
       >
-        <ambientLight intensity={0.48} color="#fff4eb" />
-        <directionalLight position={[8, 6, 6]} intensity={1.75} color="#ffbe94" />
-        <pointLight position={[-6, -4, 4]} intensity={2.0} color="#ff5a1f" distance={18} />
+        <ambientLight intensity={0.48} color="#f6f0de" />
+        <directionalLight position={[8, 6, 6]} intensity={1.75} color="#d5ebc4" />
+        <pointLight position={[-6, -4, 4]} intensity={2.0} color="#7ab456" distance={18} />
         <pointLight position={[5, 5, 2]} intensity={1.1} color="#ffffff" distance={16} />
 
         <Sparkles
@@ -68,7 +68,7 @@ export default function Scene() {
           size={2.2}
           speed={0.3}
           opacity={0.5}
-          color="#ff9b63"
+          color="#b9e19c"
         />
 
         <NetworkNodes scrollRef={scrollRef} />

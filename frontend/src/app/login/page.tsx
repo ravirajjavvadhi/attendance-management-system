@@ -45,13 +45,13 @@ function LoginForm() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-hidden bg-[#060505] text-white flex items-center justify-center p-4 sm:p-8">
+    <div className="relative min-h-screen w-full overflow-hidden bg-[#070b08] text-[#faf5e8] flex items-center justify-center p-4 sm:p-8">
       {/* Ambient Molten Orange Orbs + Architectural Grid */}
       <div
         className="pointer-events-none absolute -top-32 -left-24 w-[52vw] h-[52vw] rounded-full blur-[130px] opacity-45"
         style={{
           background:
-            "radial-gradient(circle, rgba(255,90,31,0.72) 0%, rgba(180,52,10,0.22) 50%, transparent 72%)",
+            "radial-gradient(circle, rgba(132,190,96,0.72) 0%, rgba(180,52,10,0.22) 50%, transparent 72%)",
         }}
       />
       <div
@@ -67,37 +67,37 @@ function LoginForm() {
       {/* Back Link */}
       <Link
         href="/"
-        className="absolute top-6 left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-pill-nav text-xs font-semibold text-zinc-200 hover:text-white transition-all"
+        className="absolute top-6 left-6 z-20 inline-flex items-center gap-2 px-4 py-2 rounded-full glass-pill-nav text-xs font-semibold text-[#e8ece0] hover:text-[#faf5e8] transition-all"
       >
-        <ArrowLeft className="w-3.5 h-3.5 text-[#ff7a2f]" />
+        <ArrowLeft className="w-3.5 h-3.5 text-[#93c572]" />
         Back to Home
       </Link>
 
       {/* Main Split Glass Portal */}
-      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-[2.4rem] overflow-hidden border border-white/15 shadow-[0_40px_120px_-24px_rgba(255,90,31,0.35)]">
+      <div className="relative z-10 w-full max-w-5xl grid grid-cols-1 lg:grid-cols-12 rounded-[2.4rem] overflow-hidden border border-white/15 shadow-[0_40px_120px_-24px_rgba(132,190,96,0.35)]">
         {/* Left Brand Showcase */}
         <div className="hidden lg:flex lg:col-span-6 glass-obsidian p-12 flex-col justify-between relative overflow-hidden">
-          <div className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#ff5a1f]/30 blur-3xl pointer-events-none" />
+          <div className="absolute -bottom-20 -right-20 w-72 h-72 rounded-full bg-[#7ab456]/30 blur-3xl pointer-events-none" />
 
           <div className="relative z-10">
             <div className="flex items-center gap-3 mb-10">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#ff7a2f] to-[#b43b0b] flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.6)]">
-                <span className="font-[family-name:var(--font-display)] font-bold text-xl text-white">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#93c572] to-[#294d18] flex items-center justify-center shadow-[0_0_24px_rgba(132,190,96,0.6)]">
+                <span className="font-[family-name:var(--font-display)] font-bold text-xl text-[#faf5e8]">
                   E
                 </span>
               </div>
               <div>
-                <div className="font-[family-name:var(--font-display)] font-bold text-xl tracking-tight text-white leading-none">
+                <div className="font-[family-name:var(--font-display)] font-bold text-xl tracking-tight text-[#faf5e8] leading-none">
                   EduFlow AI
                 </div>
-                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-orange-300 mt-1">
+                <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-[#b6de96] mt-1">
                   KevRyn Campus OS
                 </div>
               </div>
             </div>
 
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-orange-500/15 border border-orange-400/30 text-orange-300 text-[10px] font-mono font-bold uppercase tracking-[0.2em] mb-5">
-              <Flame className="w-3 h-3 fill-orange-400" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#74ac52]/15 border border-[#93c572]/30 text-[#b6de96] text-[10px] font-mono font-bold uppercase tracking-[0.2em] mb-5">
+              <Flame className="w-3 h-3 fill-[#93c572]" />
               Command Portal
             </div>
 
@@ -106,7 +106,7 @@ function LoginForm() {
               <span className="text-gradient-solar">synced in real time.</span>
             </h2>
 
-            <p className="mt-4 text-sm text-zinc-300 leading-relaxed max-w-sm">
+            <p className="mt-4 text-sm text-[#dce3d2] leading-relaxed max-w-sm">
               Sign in to access live attendance capture, section-wise Master PDF
               Ledgers, AI shortage alerts, and parent notification streams.
             </p>
@@ -120,9 +120,9 @@ function LoginForm() {
             ].map((item) => (
               <div
                 key={item.text}
-                className="flex items-center gap-2.5 text-xs font-medium text-zinc-200"
+                className="flex items-center gap-2.5 text-xs font-medium text-[#e8ece0]"
               >
-                <item.icon className="w-4 h-4 text-[#ff7a2f]" />
+                <item.icon className="w-4 h-4 text-[#93c572]" />
                 <span>{item.text}</span>
               </div>
             ))}
@@ -130,14 +130,14 @@ function LoginForm() {
         </div>
 
         {/* Right Crisp White-Glass Form */}
-        <div className="lg:col-span-6 glass-white p-8 sm:p-12 text-[#140d09] flex flex-col justify-center">
+        <div className="lg:col-span-6 glass-white p-8 sm:p-12 text-[#162419] flex flex-col justify-center">
           <div className="flex flex-col items-center lg:items-start mb-8">
-            <div className="lg:hidden w-12 h-12 rounded-2xl bg-gradient-to-br from-[#ff7a2f] to-[#b43b0b] flex items-center justify-center mb-4 shadow-lg shadow-orange-500/30">
-              <span className="font-[family-name:var(--font-display)] text-white font-bold text-2xl">
+            <div className="lg:hidden w-12 h-12 rounded-2xl bg-gradient-to-br from-[#93c572] to-[#294d18] flex items-center justify-center mb-4 shadow-lg shadow-[#74ac52]/30">
+              <span className="font-[family-name:var(--font-display)] text-[#faf5e8] font-bold text-2xl">
                 E
               </span>
             </div>
-            <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#140d09]">
+            <h1 className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-[#162419]">
               Welcome back
             </h1>
             <p className="text-stone-600 text-sm mt-1.5">
@@ -153,7 +153,7 @@ function LoginForm() {
 
           <button
             onClick={handleGoogleSignIn}
-            className="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-orange-50/70 border border-stone-200 text-[#140d09] font-semibold py-3 px-4 rounded-xl transition-all shadow-sm hover:shadow-md mb-6 cursor-pointer"
+            className="w-full flex items-center justify-center gap-2.5 bg-white hover:bg-[#f5f2e4]/70 border border-stone-200 text-[#162419] font-semibold py-3 px-4 rounded-xl transition-all shadow-sm hover:shadow-md mb-6 cursor-pointer"
           >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
@@ -198,7 +198,7 @@ function LoginForm() {
                 value={username}
                 onChange={(e) => setUsername(e.target.value)}
                 placeholder="faculty@university.edu"
-                className="w-full bg-white/95 border border-stone-300 rounded-xl px-4 py-3 text-sm text-[#140d09] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#ff5a1f] focus:border-transparent transition-all"
+                className="w-full bg-[#faf5e8]/95 border border-stone-300 rounded-xl px-4 py-3 text-sm text-[#162419] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#7ab456] focus:border-transparent transition-all"
                 required
               />
             </div>
@@ -206,7 +206,7 @@ function LoginForm() {
             <button
               type="submit"
               disabled={isLoading}
-              className="glass-sheen w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#ff6a26] via-[#ff5a1f] to-[#c2410c] text-white font-bold py-3.5 px-4 rounded-xl shadow-[0_14px_34px_-10px_rgba(255,90,31,0.65)] transition-all hover:scale-[1.01] active:scale-[0.99] mt-4 disabled:opacity-70 cursor-pointer"
+              className="glass-sheen w-full flex items-center justify-center gap-2 bg-gradient-to-r from-[#6ea84b] via-[#7ab456] to-[#356021] text-[#faf5e8] font-bold py-3.5 px-4 rounded-xl shadow-[0_14px_34px_-10px_rgba(132,190,96,0.65)] transition-all hover:scale-[1.01] active:scale-[0.99] mt-4 disabled:opacity-70 cursor-pointer"
             >
               {isLoading ? (
                 "Signing in..."
@@ -222,7 +222,7 @@ function LoginForm() {
             New institution?{" "}
             <Link
               href="/setup"
-              className="font-bold text-[#ea580c] hover:text-[#c2410c] underline underline-offset-4"
+              className="font-bold text-[#508434] hover:text-[#356021] underline underline-offset-4"
             >
               Create your workspace
             </Link>
@@ -237,7 +237,7 @@ export default function Login() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#060505] text-orange-200 flex items-center justify-center font-mono text-sm">
+        <div className="min-h-screen bg-[#070b08] text-[#d5e8be] flex items-center justify-center font-mono text-sm">
           Loading EduFlow...
         </div>
       }

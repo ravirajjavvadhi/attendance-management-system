@@ -77,10 +77,10 @@ export default function PersonaRail() {
       {/* Horizontal Scroll Parallax Persona Deck */}
       <section id="personas" ref={railRef} className="relative z-10 py-24 md:py-32 overflow-hidden">
         <div className="max-w-7xl mx-auto px-5 md:px-8 mb-12">
-          <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#ff8c52] mb-3">
+          <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#b2dc94] mb-3">
             Connected Ecosystem
           </span>
-          <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] text-white">
+          <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] text-[#faf5e8]">
             Every Persona. <span className="text-gradient-orange">One Pulse.</span>
           </h2>
         </div>
@@ -93,10 +93,10 @@ export default function PersonaRail() {
             const Icon = p.icon;
             const cls =
               p.tone === "white"
-                ? "glass-white text-[#140d09]"
+                ? "glass-white text-[#162419]"
                 : p.tone === "orange"
-                ? "glass-orange text-white"
-                : "glass-obsidian text-white";
+                ? "glass-orange text-[#faf5e8]"
+                : "glass-obsidian text-[#faf5e8]";
 
             return (
               <div
@@ -108,10 +108,10 @@ export default function PersonaRail() {
                     <span
                       className={`text-[10px] font-mono font-bold tracking-[0.2em] px-3 py-1 rounded-full ${
                         p.tone === "white"
-                          ? "bg-orange-100 text-[#c2410c]"
+                          ? "bg-[#e5f0d6] text-[#356021]"
                           : p.tone === "orange"
-                          ? "bg-white/20 text-white"
-                          : "bg-orange-500/15 text-orange-300 border border-orange-400/25"
+                          ? "bg-white/20 text-[#faf5e8]"
+                          : "bg-[#74ac52]/15 text-[#b6de96] border border-[#93c572]/25"
                       }`}
                     >
                       {p.tag}
@@ -119,10 +119,10 @@ export default function PersonaRail() {
                     <div
                       className={`w-12 h-12 rounded-2xl flex items-center justify-center ${
                         p.tone === "white"
-                          ? "bg-[#140d09] text-[#ff7a2f]"
+                          ? "bg-[#162419] text-[#93c572]"
                           : p.tone === "orange"
-                          ? "bg-white text-[#ea580c]"
-                          : "bg-[#ff5a1f] text-white"
+                          ? "bg-[#faf5e8] text-[#508434]"
+                          : "bg-[#7ab456] text-[#faf5e8]"
                       }`}
                     >
                       <Icon className="w-6 h-6" />
@@ -142,13 +142,13 @@ export default function PersonaRail() {
                         p.tone === "white"
                           ? "text-stone-700"
                           : p.tone === "orange"
-                          ? "text-orange-50"
-                          : "text-zinc-300"
+                          ? "text-[#f6f2e4]"
+                          : "text-[#dce3d2]"
                       }`}
                     >
                       <span
                         className={`w-1.5 h-1.5 rounded-full shrink-0 ${
-                          p.tone === "white" ? "bg-[#ea580c]" : "bg-white"
+                          p.tone === "white" ? "bg-[#508434]" : "bg-white"
                         }`}
                       />
                       {pt}
@@ -169,21 +169,21 @@ export default function PersonaRail() {
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             viewport={{ once: true, amount: 0.25 }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="glass-white rounded-[2.6rem] p-8 sm:p-12 md:p-16 text-[#140d09] relative overflow-hidden"
+            className="glass-white rounded-[2.6rem] p-8 sm:p-12 md:p-16 text-[#162419] relative overflow-hidden"
           >
             {/* Subtle warm radial glows (zero blur-3xl lag!) */}
             <div
               className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(255,106,38,0.2) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgba(122,180,86,0.2) 0%, transparent 70%)",
               }}
             />
             <div
               className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full pointer-events-none"
               style={{
                 background:
-                  "radial-gradient(circle, rgba(253,186,116,0.24) 0%, transparent 70%)",
+                  "radial-gradient(circle, rgba(196,228,170,0.24) 0%, transparent 70%)",
               }}
             />
 
@@ -195,12 +195,12 @@ export default function PersonaRail() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: idx * 0.08 }}
-                  className="flex flex-col border-l-2 border-[#ff5a1f]/40 pl-5"
+                  className="flex flex-col border-l-2 border-[#7ab456]/40 pl-5"
                 >
                   <div className="font-[family-name:var(--font-display)] text-5xl sm:text-6xl font-bold tracking-tight text-gradient-orange leading-none">
                     {m.value}
                   </div>
-                  <div className="font-bold text-sm text-[#140d09] mt-3">
+                  <div className="font-bold text-sm text-[#162419] mt-3">
                     {m.label}
                   </div>
                   <div className="text-xs font-mono text-stone-500 mt-1">

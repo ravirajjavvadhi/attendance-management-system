@@ -105,17 +105,17 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
 
   const surfaceClass =
     item.variant === "white"
-      ? "glass-white text-[#140d09]"
+      ? "glass-white text-[#162419]"
       : item.variant === "orange"
-      ? "glass-orange text-white"
-      : "glass-obsidian text-white";
+      ? "glass-orange text-[#faf5e8]"
+      : "glass-obsidian text-[#faf5e8]";
 
   const spotlightColor =
     item.variant === "white"
-      ? "rgba(255, 90, 31, 0.16)"
+      ? "rgba(132, 190, 96, 0.16)"
       : item.variant === "orange"
       ? "rgba(255, 255, 255, 0.22)"
-      : "rgba(255, 110, 48, 0.22)";
+      : "rgba(147, 197, 114, 0.22)";
 
   return (
     <motion.div
@@ -139,10 +139,10 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
         <span
           className={`text-[10px] font-mono font-bold tracking-[0.22em] px-3 py-1 rounded-full ${
             item.variant === "white"
-              ? "bg-orange-100 text-[#c2410c]"
+              ? "bg-[#e5f0d6] text-[#356021]"
               : item.variant === "orange"
-              ? "bg-white/20 text-white border border-white/30"
-              : "bg-orange-500/15 text-orange-300 border border-orange-400/25"
+              ? "bg-white/20 text-[#faf5e8] border border-white/30"
+              : "bg-[#74ac52]/15 text-[#b6de96] border border-[#93c572]/25"
           }`}
         >
           {item.tag}
@@ -151,10 +151,10 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
         <div
           className={`w-11 h-11 rounded-2xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 ${
             item.variant === "white"
-              ? "bg-[#140d09] text-[#ff7a2f]"
+              ? "bg-[#162419] text-[#93c572]"
               : item.variant === "orange"
-              ? "bg-white text-[#ea580c]"
-              : "bg-gradient-to-br from-[#ff6a26] to-[#ea580c] text-white"
+              ? "bg-[#faf5e8] text-[#508434]"
+              : "bg-gradient-to-br from-[#6ea84b] to-[#508434] text-[#faf5e8]"
           }`}
         >
           <Icon className="w-5 h-5" />
@@ -168,7 +168,7 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
           </h3>
           <ArrowUpRight
             className={`w-5 h-5 shrink-0 mt-1 opacity-40 group-hover:opacity-100 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all ${
-              item.variant === "white" ? "text-[#ea580c]" : "text-white"
+              item.variant === "white" ? "text-[#508434]" : "text-[#faf5e8]"
             }`}
           />
         </div>
@@ -177,8 +177,8 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
             item.variant === "white"
               ? "text-stone-600"
               : item.variant === "orange"
-              ? "text-orange-50"
-              : "text-zinc-300"
+              ? "text-[#f6f2e4]"
+              : "text-[#dce3d2]"
           }`}
         >
           {item.desc}
@@ -200,16 +200,16 @@ export default function BentoExperience() {
           className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14"
         >
           <div>
-            <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#ff8c52] mb-3">
+            <span className="inline-block text-[11px] font-mono font-bold uppercase tracking-[0.25em] text-[#b2dc94] mb-3">
               Engineered To Dominate
             </span>
-            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] text-white leading-[0.98]">
+            <h2 className="font-[family-name:var(--font-display)] text-4xl sm:text-5xl md:text-6xl font-bold tracking-[-0.04em] text-[#faf5e8] leading-[0.98]">
               Every layer, <br />
               <span className="text-gradient-solar">built like glass &amp; steel.</span>
             </h2>
           </div>
-          <p className="text-zinc-300 text-sm sm:text-base max-w-md leading-relaxed">
-            A bold fusion of crisp frosted white workspaces and molten dark-orange
+          <p className="text-[#dce3d2] text-sm sm:text-base max-w-md leading-relaxed">
+            A bold fusion of crisp frosted cream workspaces and lush pista-green
             command surfaces—every tile built for real campus workflows.
           </p>
         </motion.div>

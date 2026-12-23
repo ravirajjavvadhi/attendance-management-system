@@ -7,7 +7,7 @@ import SmoothScroll from "@/components/ui/SmoothScroll";
 export default function Home() {
   return (
     <SmoothScroll>
-      <div className="bg-[#060505] min-h-screen text-white selection:bg-[#ff5a1f]/40 selection:text-white overflow-x-clip">
+      <div className="bg-[#070b08] min-h-screen text-[#faf5e8] selection:bg-[#7ab456]/40 selection:text-[#faf5e8] overflow-x-clip">
         {/* Background 3D Molten Ember Glass Constellation */}
         <Scene />
 

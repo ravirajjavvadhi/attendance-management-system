@@ -30,11 +30,11 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
-  --color-ember: #ff5a1f;
-  --color-ember-bright: #ff7a2f;
-  --color-ember-deep: #c2410c;
-  --color-solar: #fb923c;
-  --color-obsidian: #060505;
+  --color-ember: #7ab456;
+  --color-ember-bright: #93c572;
+  --color-ember-deep: #356021;
+  --color-solar: #93c572;
+  --color-obsidian: #070b08;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -43,41 +43,41 @@
 
 @layer base {
   :root {
-    --background: #fcfaf8;
-    --foreground: #110c09;
+    --background: #faf5e8;
+    --foreground: #142016;
     --card: rgba(255, 255, 255, 0.94);
-    --card-foreground: #110c09;
-    --primary: #ea580c;
-    --primary-foreground: #fffaf5;
-    --secondary: #f5efe9;
-    --secondary-foreground: #1c130d;
-    --muted: #f5efe9;
-    --muted-foreground: #6e5c50;
-    --accent: #fff1e6;
-    --accent-foreground: #c2410c;
-    --border: rgba(24, 16, 10, 0.11);
-    --input: rgba(24, 16, 10, 0.14);
-    --ring: #ff5a1f;
+    --card-foreground: #142016;
+    --primary: #508434;
+    --primary-foreground: #fdf9ee;
+    --secondary: #efe8d5;
+    --secondary-foreground: #1d2e20;
+    --muted: #efe8d5;
+    --muted-foreground: #526654;
+    --accent: #ebf2e1;
+    --accent-foreground: #356021;
+    --border: rgba(22, 36, 25, 0.12);
+    --input: rgba(22, 36, 25, 0.15);
+    --ring: #7ab456;
     --radius: 0.75rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: #0a0705;
-      --foreground: #faf6f2;
-      --card: rgba(20, 14, 10, 0.9);
-      --card-foreground: #faf6f2;
-      --primary: #ff6424;
+      --background: #0b130d;
+      --foreground: #f7f1e1;
+      --card: rgba(16, 27, 19, 0.92);
+      --card-foreground: #f7f1e1;
+      --primary: #7eb85a;
       --primary-foreground: #ffffff;
       --secondary: rgba(255, 255, 255, 0.06);
-      --secondary-foreground: #faf6f2;
+      --secondary-foreground: #f7f1e1;
       --muted: rgba(255, 255, 255, 0.06);
-      --muted-foreground: #b8a69a;
-      --accent: rgba(255, 90, 31, 0.14);
-      --accent-foreground: #ff8c52;
+      --muted-foreground: #a7b9a8;
+      --accent: rgba(132, 190, 96, 0.14);
+      --accent-foreground: #b2dc94;
       --border: rgba(255, 255, 255, 0.1);
       --input: rgba(255, 255, 255, 0.12);
-      --ring: #ff6424;
+      --ring: #7eb85a;
     }
   }
 
@@ -99,14 +99,14 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #090605;
+    background: #0a110c;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #ff5a1f, #b43b0b);
+    background: linear-gradient(180deg, #7ab456, #294d18);
     border-radius: 9999px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: linear-gradient(180deg, #ff7a2f, #ea580c);
+    background: linear-gradient(180deg, #93c572, #508434);
   }
 }
 
@@ -114,25 +114,25 @@
 .glass-white {
   background: linear-gradient(
     145deg,
-    rgba(255, 255, 255, 0.97) 0%,
-    rgba(255, 248, 241, 0.94) 55%,
-    rgba(255, 236, 222, 0.91) 100%
+    rgba(252, 248, 238, 0.98) 0%,
+    rgba(246, 242, 226, 0.95) 55%,
+    rgba(227, 239, 214, 0.93) 100%
   );
   border: 1px solid rgba(255, 255, 255, 0.92);
   box-shadow:
-    0 24px 60px -22px rgba(255, 90, 31, 0.34),
+    0 24px 60px -22px rgba(132, 190, 96, 0.34),
     0 10px 26px -10px rgba(0, 0, 0, 0.32),
     inset 0 1px 0 rgba(255, 255, 255, 1),
-    inset 0 -1px 0 rgba(255, 90, 31, 0.14);
+    inset 0 -1px 0 rgba(132, 190, 96, 0.14);
 }
 
 .glass-obsidian {
   background: linear-gradient(
     150deg,
-    rgba(28, 18, 12, 0.92) 0%,
-    rgba(13, 9, 7, 0.9) 100%
+    rgba(20, 34, 23, 0.93) 0%,
+    rgba(10, 18, 12, 0.91) 100%
   );
-  border: 1px solid rgba(255, 140, 82, 0.24);
+  border: 1px solid rgba(178, 220, 148, 0.24);
   box-shadow:
     0 20px 50px -18px rgba(0, 0, 0, 0.68),
     inset 0 1px 0 rgba(255, 255, 255, 0.14);
@@ -141,18 +141,18 @@
 .glass-orange {
   background: linear-gradient(
     135deg,
-    rgba(255, 98, 36, 0.97) 0%,
-    rgba(234, 88, 12, 0.95) 52%,
-    rgba(180, 52, 10, 0.97) 100%
+    rgba(107, 163, 73, 0.97) 0%,
+    rgba(85, 138, 55, 0.95) 52%,
+    rgba(47, 87, 29, 0.97) 100%
   );
-  border: 1px solid rgba(255, 224, 204, 0.5);
+  border: 1px solid rgba(238, 244, 224, 0.5);
   box-shadow:
-    0 24px 64px -20px rgba(255, 90, 31, 0.52),
+    0 24px 64px -20px rgba(132, 190, 96, 0.52),
     inset 0 1px 0 rgba(255, 255, 255, 0.55);
 }
 
 .glass-pill-nav {
-  background: rgba(16, 11, 8, 0.82);
+  background: rgba(14, 23, 16, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.16);
@@ -164,16 +164,16 @@
 /* ── Atmospheric Grids & Fast Radial Texture ── */
 .bg-grid-ember {
   background-image:
-    linear-gradient(to right, rgba(255, 110, 48, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 110, 48, 0.08) 1px, transparent 1px);
+    linear-gradient(to right, rgba(147, 197, 114, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(147, 197, 114, 0.08) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 
 .bg-dashboard-mesh {
   background-color: var(--background);
   background-image:
-    radial-gradient(at 0% 0%, rgba(255, 90, 31, 0.11) 0px, transparent 48%),
-    radial-gradient(at 100% 100%, rgba(251, 146, 60, 0.08) 0px, transparent 46%),
+    radial-gradient(at 0% 0%, rgba(132, 190, 96, 0.11) 0px, transparent 48%),
+    radial-gradient(at 100% 100%, rgba(147, 197, 114, 0.08) 0px, transparent 46%),
     radial-gradient(at 80% 10%, rgba(255, 255, 255, 0.04) 0px, transparent 40%);
 }
 
@@ -186,14 +186,14 @@
 }
 
 .text-gradient-solar {
-  background: linear-gradient(120deg, #ffffff 0%, #ffe6d5 32%, #ff823d 68%, #ff4d0a 100%);
+  background: linear-gradient(120deg, #ffffff 0%, #f5efd8 32%, #a8d688 68%, #5f9a3e 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 }
 
 .text-gradient-orange {
-  background: linear-gradient(120deg, #ff8f4c 0%, #ff5a1f 55%, #ea580c 100%);
+  background: linear-gradient(120deg, #99cc78 0%, #7ab456 55%, #508434 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;

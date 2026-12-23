@@ -102,8 +102,8 @@ export default function NetworkNodes({
       {/* Central Molten Core — glossy standard material (NO heavy transmission pass!) */}
       <Sphere ref={coreRef} args={[0.92, 28, 28]} position={[0, 0, -1]}>
         <meshStandardMaterial
-          color="#ff6a26"
-          emissive="#ff4500"
+          color="#6ea84b"
+          emissive="#5b913b"
           emissiveIntensity={0.85}
           roughness={0.18}
           metalness={0.45}
@@ -114,7 +114,7 @@ export default function NetworkNodes({
       <Torus ref={ringARef} args={[2.25, 0.028, 12, 80]} position={[0, 0, -1]}>
         <meshStandardMaterial
           color="#ffffff"
-          emissive="#ff8c52"
+          emissive="#b2dc94"
           emissiveIntensity={0.48}
           metalness={0.55}
           roughness={0.2}
@@ -125,8 +125,8 @@ export default function NetworkNodes({
 
       <Torus ref={ringBRef} args={[3.15, 0.018, 10, 80]} position={[0, 0, -1]}>
         <meshStandardMaterial
-          color="#ff7a2f"
-          emissive="#ff5a1f"
+          color="#93c572"
+          emissive="#7ab456"
           emissiveIntensity={0.62}
           metalness={0.5}
           roughness={0.24}
@@ -146,7 +146,7 @@ export default function NetworkNodes({
           position={node.base}
         >
           <meshBasicMaterial
-            color={node.isWhite ? "#fff6ef" : "#ff6b2b"}
+            color={node.isWhite ? "#f8f3e3" : "#8ec56b"}
             transparent
             opacity={node.isWhite ? 0.85 : 0.78}
           />
@@ -155,7 +155,7 @@ export default function NetworkNodes({
 
       {/* Single Batched Constellation Lines Draw Call */}
       <lineSegments geometry={lineGeometry}>
-        <lineBasicMaterial color="#ff7a2f" transparent opacity={0.2} />
+        <lineBasicMaterial color="#93c572" transparent opacity={0.2} />
       </lineSegments>
     </group>
   );

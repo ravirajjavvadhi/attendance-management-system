@@ -50,10 +50,10 @@ export default function DashboardLayout({
   return (
     <div className="min-h-screen flex flex-col md:flex-row bg-dashboard-mesh print:bg-white print:block">
       {/* Mobile Glass Header */}
-      <div className="md:hidden print:hidden sticky top-0 z-40 px-4 py-3 flex items-center justify-between bg-[#0e0906]/90 backdrop-blur-xl border-b border-orange-500/20 text-white">
+      <div className="md:hidden print:hidden sticky top-0 z-40 px-4 py-3 flex items-center justify-between bg-[#101a12]/90 backdrop-blur-xl border-b border-[#74ac52]/20 text-[#faf5e8]">
         <Link href="/" className="flex items-center gap-2.5">
-          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#ff7a2f] to-[#b43b0b] flex items-center justify-center shadow-lg shadow-orange-500/30">
-            <span className="font-[family-name:var(--font-display)] font-bold text-lg text-white">
+          <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-[#93c572] to-[#294d18] flex items-center justify-center shadow-lg shadow-[#74ac52]/30">
+            <span className="font-[family-name:var(--font-display)] font-bold text-lg text-[#faf5e8]">
               E
             </span>
           </div>
@@ -72,7 +72,7 @@ export default function DashboardLayout({
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden print:hidden fixed inset-x-0 top-[61px] bottom-0 z-30 bg-[#0b0705]/95 backdrop-blur-2xl p-4 overflow-y-auto text-white border-t border-orange-500/20">
+        <div className="md:hidden print:hidden fixed inset-x-0 top-[61px] bottom-0 z-30 bg-[#0d160f]/95 backdrop-blur-2xl p-4 overflow-y-auto text-[#faf5e8] border-t border-[#74ac52]/20">
           <nav className="flex flex-col gap-1.5">
             {navItems.map((item) => {
               const active = pathname === item.href;
@@ -83,8 +83,8 @@ export default function DashboardLayout({
                   onClick={() => setMobileMenuOpen(false)}
                   className={`flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-semibold transition-all ${
                     active
-                      ? "bg-gradient-to-r from-[#ff6a26] to-[#ea580c] text-white shadow-lg shadow-orange-500/30"
-                      : "text-zinc-300 hover:bg-white/10 hover:text-white"
+                      ? "bg-gradient-to-r from-[#6ea84b] to-[#508434] text-[#faf5e8] shadow-lg shadow-[#74ac52]/30"
+                      : "text-[#dce3d2] hover:bg-[#fdf9ee]/10 hover:text-[#faf5e8]"
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -105,19 +105,19 @@ export default function DashboardLayout({
       )}
 
       {/* Desktop Obsidian × Molten Orange Glass Sidebar */}
-      <aside className="print:hidden w-68 bg-gradient-to-b from-[#120b08] via-[#0e0906] to-[#080504] text-white border-r border-orange-500/15 flex-col h-screen sticky top-0 hidden md:flex shadow-[12px_0_40px_-20px_rgba(0,0,0,0.6)]">
+      <aside className="print:hidden w-68 bg-gradient-to-b from-[#131f15] via-[#101a12] to-[#090f0a] text-[#faf5e8] border-r border-[#74ac52]/15 flex-col h-screen sticky top-0 hidden md:flex shadow-[12px_0_40px_-20px_rgba(0,0,0,0.6)]">
         <div className="p-6 flex items-center justify-between border-b border-white/10">
           <Link href="/" className="flex items-center gap-3 group">
-            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff7a2f] via-[#ff5a1f] to-[#b43b0b] flex items-center justify-center shadow-[0_0_24px_rgba(255,90,31,0.5)] group-hover:scale-105 transition-transform">
-              <span className="font-[family-name:var(--font-display)] font-bold text-xl text-white">
+            <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#93c572] via-[#7ab456] to-[#294d18] flex items-center justify-center shadow-[0_0_24px_rgba(132,190,96,0.5)] group-hover:scale-105 transition-transform">
+              <span className="font-[family-name:var(--font-display)] font-bold text-xl text-[#faf5e8]">
                 E
               </span>
             </div>
             <div>
-              <span className="font-[family-name:var(--font-display)] font-bold text-lg tracking-tight text-white block leading-none">
+              <span className="font-[family-name:var(--font-display)] font-bold text-lg tracking-tight text-[#faf5e8] block leading-none">
                 EduFlow
               </span>
-              <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-orange-300/90 mt-1 block">
+              <span className="text-[9px] font-mono uppercase tracking-[0.22em] text-[#b2dc94]/90 mt-1 block">
                 {role}
               </span>
             </div>
@@ -125,7 +125,7 @@ export default function DashboardLayout({
         </div>
 
         <div className="p-4 flex-1 overflow-y-auto">
-          <div className="text-[10px] font-mono font-bold text-orange-300/70 uppercase tracking-[0.22em] mb-3 px-3">
+          <div className="text-[10px] font-mono font-bold text-[#b2dc94]/70 uppercase tracking-[0.22em] mb-3 px-3">
             Workspace
           </div>
           <nav className="flex flex-col gap-1.5 mb-6">
@@ -137,11 +137,11 @@ export default function DashboardLayout({
                   href={item.href}
                   className={`flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium transition-all ${
                     active
-                      ? "bg-gradient-to-r from-[#ff6a26] to-[#ea580c] text-white font-semibold shadow-[0_10px_28px_-8px_rgba(255,90,31,0.65)] border border-white/25"
-                      : "text-zinc-300 hover:text-white hover:bg-white/[0.07]"
+                      ? "bg-gradient-to-r from-[#6ea84b] to-[#508434] text-[#faf5e8] font-semibold shadow-[0_10px_28px_-8px_rgba(132,190,96,0.65)] border border-white/25"
+                      : "text-[#dce3d2] hover:text-[#faf5e8] hover:bg-[#fdf9ee]/[0.07]"
                   }`}
                 >
-                  <item.icon className={`w-4 h-4 ${active ? "text-white" : "text-orange-300/75"}`} />
+                  <item.icon className={`w-4 h-4 ${active ? "text-[#faf5e8]" : "text-[#b2dc94]/75"}`} />
                   {item.name}
                 </Link>
               );
@@ -153,9 +153,9 @@ export default function DashboardLayout({
           <nav className="flex flex-col gap-1">
             <Link
               href="#"
-              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors"
+              className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-medium text-[#dce3d2] hover:text-[#faf5e8] hover:bg-[#fdf9ee]/[0.07] transition-colors"
             >
-              <Settings className="w-4 h-4 text-orange-300/75" /> Settings
+              <Settings className="w-4 h-4 text-[#b2dc94]/75" /> Settings
             </Link>
             <Link
               href="/login"
