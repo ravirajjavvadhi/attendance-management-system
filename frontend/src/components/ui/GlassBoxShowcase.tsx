@@ -520,6 +520,35 @@ const MOCKUPS = [
   ParentMockup,
 ];
 
+/* Build strictly monotonic [0, ..., 1] keyframe arrays (WAAPI-safe for Framer Motion 12) */
+function buildScrollTrack<T extends string | number>(
+  stops: Array<[number, T]>,
+  clampValue?: (v: T) => T
+): { input: number[]; output: T[] } {
+  const input: number[] = [];
+  const output: T[] = [];
+
+  for (const [rawOffset, rawVal] of stops) {
+    const offset = Math.min(1, Math.max(0, Number(rawOffset.toFixed(4))));
+    const val = clampValue ? clampValue(rawVal) : rawVal;
+    if (input.length === 0 || offset > input[input.length - 1]) {
+      input.push(offset);
+      output.push(val);
+    }
+  }
+
+  if (input[0] !== 0) {
+    input.unshift(0);
+    output.unshift(output[0]);
+  }
+  if (input[input.length - 1] !== 1) {
+    input.push(1);
+    output.push(output[output.length - 1]);
+  }
+
+  return { input, output };
+}
+
 /* ── Individual Sliding Card Inside the Glass Box ── */
 function GlassSlideCard({
   index,
@@ -536,14 +565,98 @@ function GlassSlideCard({
   const end = center + step;
 
   // Existing slides exit smoothly to the LEFT; incoming slides enter from the RIGHT!
-  const x = useTransform(progress, [start, center, end], ["108%", "0%", "-108%"]);
-  const scale = useTransform(progress, [start, center, end], [0.88, 1, 0.88]);
-  const opacity = useTransform(
-    progress,
-    [start, center - step * 0.45, center, center + step * 0.45, end],
-    [0, 0.85, 1, 0.85, 0]
-  );
-  const rotateY = useTransform(progress, [start, center, end], [16, 0, -16]);
+  const xTrack =
+    index === 0
+      ? buildScrollTrack<string>([
+          [0, "0%"],
+          [end, "-108%"],
+          [1, "-108%"],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<string>([
+          [0, "108%"],
+          [start, "108%"],
+          [1, "0%"],
+        ])
+      : buildScrollTrack<string>([
+          [0, "108%"],
+          [start, "108%"],
+          [center, "0%"],
+          [end, "-108%"],
+          [1, "-108%"],
+        ]);
+
+  const scaleTrack =
+    index === 0
+      ? buildScrollTrack<number>([
+          [0, 1],
+          [end, 0.88],
+          [1, 0.88],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<number>([
+          [0, 0.88],
+          [start, 0.88],
+          [1, 1],
+        ])
+      : buildScrollTrack<number>([
+          [0, 0.88],
+          [start, 0.88],
+          [center, 1],
+          [end, 0.88],
+          [1, 0.88],
+        ]);
+
+  const opacityTrack =
+    index === 0
+      ? buildScrollTrack<number>([
+          [0, 1],
+          [center + step * 0.55, 0.85],
+          [end, 0],
+          [1, 0],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<number>([
+          [0, 0],
+          [start, 0],
+          [center - step * 0.55, 0.85],
+          [1, 1],
+        ])
+      : buildScrollTrack<number>([
+          [0, 0],
+          [start, 0],
+          [center - step * 0.45, 0.85],
+          [center, 1],
+          [center + step * 0.45, 0.85],
+          [end, 0],
+          [1, 0],
+        ]);
+
+  const rotateTrack =
+    index === 0
+      ? buildScrollTrack<number>([
+          [0, 0],
+          [end, -16],
+          [1, -16],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<number>([
+          [0, 16],
+          [start, 16],
+          [1, 0],
+        ])
+      : buildScrollTrack<number>([
+          [0, 16],
+          [start, 16],
+          [center, 0],
+          [end, -16],
+          [1, -16],
+        ]);
+
+  const x = useTransform(progress, xTrack.input, xTrack.output);
+  const scale = useTransform(progress, scaleTrack.input, scaleTrack.output);
+  const opacity = useTransform(progress, opacityTrack.input, opacityTrack.output);
+  const rotateY = useTransform(progress, rotateTrack.input, rotateTrack.output);
 
   const MockupComponent = MOCKUPS[index];
 
@@ -580,12 +693,54 @@ function NarrativeSlide({
   const start = center - step;
   const end = center + step;
 
-  const opacity = useTransform(
-    progress,
-    [start, center - step * 0.4, center, center + step * 0.4, end],
-    [0, 0.6, 1, 0.6, 0]
-  );
-  const x = useTransform(progress, [start, center, end], [40, 0, -56]);
+  const opacityTrack =
+    index === 0
+      ? buildScrollTrack<number>([
+          [0, 1],
+          [center + step * 0.4, 0.6],
+          [end, 0],
+          [1, 0],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<number>([
+          [0, 0],
+          [start, 0],
+          [center - step * 0.4, 0.6],
+          [1, 1],
+        ])
+      : buildScrollTrack<number>([
+          [0, 0],
+          [start, 0],
+          [center - step * 0.4, 0.6],
+          [center, 1],
+          [center + step * 0.4, 0.6],
+          [end, 0],
+          [1, 0],
+        ]);
+
+  const xTrack =
+    index === 0
+      ? buildScrollTrack<number>([
+          [0, 0],
+          [end, -56],
+          [1, -56],
+        ])
+      : index === total - 1
+      ? buildScrollTrack<number>([
+          [0, 40],
+          [start, 40],
+          [1, 0],
+        ])
+      : buildScrollTrack<number>([
+          [0, 40],
+          [start, 40],
+          [center, 0],
+          [end, -56],
+          [1, -56],
+        ]);
+
+  const opacity = useTransform(progress, opacityTrack.input, opacityTrack.output);
+  const x = useTransform(progress, xTrack.input, xTrack.output);
 
   return (
     <motion.div

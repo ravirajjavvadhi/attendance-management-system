@@ -39,7 +39,7 @@ export default function HeroOverlay() {
   });
 
   const heroY = useTransform(scrollYProgress, [0, 1], [0, -70]);
-  const heroOpacity = useTransform(scrollYProgress, [0, 0.78], [1, 0]);
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.78, 1], [1, 0, 0]);
   const cardX = useTransform(scrollYProgress, [0, 1], [0, -60]);
   const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -4]);
 
