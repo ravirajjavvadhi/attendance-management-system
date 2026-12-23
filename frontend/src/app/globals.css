@@ -1,8 +1,10 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  
+  --font-sans: var(--font-inter), "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", var(--font-inter), sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, monospace;
+
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
@@ -24,6 +26,12 @@
   --color-card: var(--card);
   --color-card-foreground: var(--card-foreground);
 
+  --color-ember: #ff5a1f;
+  --color-ember-bright: #ff7a2f;
+  --color-ember-deep: #c2410c;
+  --color-solar: #fb923c;
+  --color-obsidian: #060505;
+
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
   --radius-sm: calc(var(--radius) - 4px);
@@ -31,51 +39,245 @@
 
 @layer base {
   :root {
-    --background: #ffffff;
-    --foreground: #09090b;
-    --card: #ffffff;
-    --card-foreground: #09090b;
-    --primary: #18181b;
-    --primary-foreground: #fafafa;
-    --secondary: #f4f4f5;
-    --secondary-foreground: #18181b;
-    --muted: #f4f4f5;
-    --muted-foreground: #71717a;
-    --accent: #f4f4f5;
-    --accent-foreground: #18181b;
-    --border: #e4e4e7;
-    --input: #e4e4e7;
-    --ring: #18181b;
-    --radius: 0.5rem;
+    --background: #fcfaf8;
+    --foreground: #110c09;
+    --card: rgba(255, 255, 255, 0.88);
+    --card-foreground: #110c09;
+    --primary: #ea580c;
+    --primary-foreground: #fffaf5;
+    --secondary: #f5efe9;
+    --secondary-foreground: #1c130d;
+    --muted: #f5efe9;
+    --muted-foreground: #6e5c50;
+    --accent: #fff1e6;
+    --accent-foreground: #c2410c;
+    --border: rgba(24, 16, 10, 0.11);
+    --input: rgba(24, 16, 10, 0.14);
+    --ring: #ff5a1f;
+    --radius: 0.75rem;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --background: #09090b;
-      --foreground: #fafafa;
-      --card: #121214;
-      --card-foreground: #fafafa;
-      --primary: #fafafa;
-      --primary-foreground: #18181b;
-      --secondary: #27272a;
-      --secondary-foreground: #fafafa;
-      --muted: #27272a;
-      --muted-foreground: #a1a1aa;
-      --accent: #27272a;
-      --accent-foreground: #fafafa;
-      --border: #27272a;
-      --input: #27272a;
-      --ring: #d4d4d8;
+      --background: #0a0705;
+      --foreground: #faf6f2;
+      --card: rgba(20, 14, 10, 0.82);
+      --card-foreground: #faf6f2;
+      --primary: #ff6424;
+      --primary-foreground: #ffffff;
+      --secondary: rgba(255, 255, 255, 0.06);
+      --secondary-foreground: #faf6f2;
+      --muted: rgba(255, 255, 255, 0.06);
+      --muted-foreground: #b8a69a;
+      --accent: rgba(255, 90, 31, 0.14);
+      --accent-foreground: #ff8c52;
+      --border: rgba(255, 255, 255, 0.1);
+      --input: rgba(255, 255, 255, 0.12);
+      --ring: #ff6424;
     }
   }
 
   * {
     border-color: var(--border);
   }
-  
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
     background-color: var(--background);
     color: var(--foreground);
     font-feature-settings: "rlig" 1, "calt" 1;
+    overflow-x: hidden;
+  }
+
+  /* Custom Ember Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #090605;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #ff5a1f, #b43b0b);
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: linear-gradient(180deg, #ff7a2f, #ea580c);
+  }
+}
+
+/* ── Signature Glassmorphism Surfaces ── */
+.glass-white {
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.94) 0%,
+    rgba(255, 248, 242, 0.84) 55%,
+    rgba(255, 237, 224, 0.78) 100%
+  );
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 32px 80px -24px rgba(255, 90, 31, 0.32),
+    0 12px 32px -12px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 1),
+    inset 0 -1px 0 rgba(255, 90, 31, 0.12);
+}
+
+.glass-obsidian {
+  background: linear-gradient(
+    150deg,
+    rgba(26, 17, 12, 0.76) 0%,
+    rgba(14, 9, 7, 0.72) 100%
+  );
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 140, 82, 0.2);
+  box-shadow:
+    0 24px 64px -20px rgba(0, 0, 0, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.glass-orange {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 98, 36, 0.92) 0%,
+    rgba(234, 88, 12, 0.86) 52%,
+    rgba(180, 52, 10, 0.9) 100%
+  );
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 224, 204, 0.45);
+  box-shadow:
+    0 30px 90px -22px rgba(255, 90, 31, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+}
+
+.glass-pill-nav {
+  background: rgba(18, 12, 9, 0.62);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    0 20px 50px -15px rgba(0, 0, 0, 0.65),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+/* ── Atmospheric Grids & Grain ── */
+.bg-grid-ember {
+  background-image:
+    linear-gradient(to right, rgba(255, 110, 48, 0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 110, 48, 0.08) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.bg-dashboard-mesh {
+  background-color: var(--background);
+  background-image:
+    radial-gradient(at 0% 0%, rgba(255, 90, 31, 0.11) 0px, transparent 48%),
+    radial-gradient(at 100% 100%, rgba(251, 146, 60, 0.08) 0px, transparent 46%),
+    radial-gradient(at 80% 10%, rgba(255, 255, 255, 0.04) 0px, transparent 40%);
+}
+
+.noise-overlay {
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.04;
+}
+
+.text-gradient-solar {
+  background: linear-gradient(120deg, #ffffff 0%, #ffe6d5 32%, #ff823d 68%, #ff4d0a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-orange {
+  background: linear-gradient(120deg, #ff8f4c 0%, #ff5a1f 55%, #ea580c 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ── Kinetic Animations ── */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+@keyframes sheen-sweep {
+  0% {
+    transform: translateX(-140%) skewX(-18deg);
+  }
+  100% {
+    transform: translateX(260%) skewX(-18deg);
+  }
+}
+
+.glass-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.glass-sheen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 45%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.28),
+    transparent
+  );
+  transform: translateX(-140%) skewX(-18deg);
+  pointer-events: none;
+}
+
+.glass-sheen:hover::after {
+  animation: sheen-sweep 0.9s ease-out forwards;
+}
+
+/* ── Preserve Formal White Print Output (Master Ledger PDF) ── */
+@media print {
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+  }
+  .bg-dashboard-mesh {
+    background: #ffffff !important;
+    background-image: none !important;
   }
 }
