@@ -3,78 +3,75 @@
 import { Canvas } from "@react-three/fiber";
 import { Sparkles } from "@react-three/drei";
 import NetworkNodes from "./NetworkNodes";
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import * as THREE from "three";
 
 export default function Scene() {
-  const [scrollProgress, setScrollProgress] = useState(0);
+  // Ref-based scroll tracking = ZERO React re-renders during scroll!
+  const scrollRef = useRef(0);
 
   useEffect(() => {
-    const handleScroll = () => {
+    const updateScroll = () => {
       const maxScroll = Math.max(
         1,
         document.documentElement.scrollHeight - window.innerHeight
       );
-      setScrollProgress(Math.min(1, Math.max(0, window.scrollY / maxScroll)));
+      scrollRef.current = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     };
 
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
+    updateScroll();
+    window.addEventListener("scroll", updateScroll, { passive: true });
+    window.addEventListener("resize", updateScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", updateScroll);
+      window.removeEventListener("resize", updateScroll);
+    };
   }, []);
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#060505]">
-      {/* Volumetric Molten Orange + Crisp White Ambient Lighting */}
+      {/* Ultra-Fast Pure Radial Gradient Ambient Lighting (NO heavy filter: blur(140px)!) */}
       <div
-        className="absolute -top-[22%] -left-[12%] w-[62vw] h-[62vw] rounded-full blur-[130px] opacity-45"
+        className="absolute inset-0"
         style={{
-          background:
-            "radial-gradient(circle, rgba(255,90,31,0.75) 0%, rgba(194,65,12,0.28) 45%, transparent 72%)",
-          transform: `translate3d(${scrollProgress * 12}vw, ${scrollProgress * 18}vh, 0)`,
-        }}
-      />
-      <div
-        className="absolute top-[28%] -right-[16%] w-[52vw] h-[52vw] rounded-full blur-[140px] opacity-35"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255,140,70,0.6) 0%, rgba(255,255,255,0.12) 48%, transparent 74%)",
-          transform: `translate3d(${-scrollProgress * 16}vw, ${-scrollProgress * 10}vh, 0)`,
-        }}
-      />
-      <div
-        className="absolute -bottom-[24%] left-[24%] w-[55vw] h-[55vw] rounded-full blur-[150px] opacity-30"
-        style={{
-          background:
-            "radial-gradient(circle, rgba(255,90,31,0.5) 0%, transparent 70%)",
+          backgroundImage: [
+            "radial-gradient(58vw 58vw at 12% 8%, rgba(255, 90, 31, 0.36) 0%, rgba(194, 65, 12, 0.14) 40%, transparent 72%)",
+            "radial-gradient(50vw 50vw at 92% 42%, rgba(255, 138, 66, 0.24) 0%, rgba(255, 255, 255, 0.06) 44%, transparent 72%)",
+            "radial-gradient(52vw 52vw at 48% 96%, rgba(255, 90, 31, 0.24) 0%, transparent 68%)",
+          ].join(", "),
         }}
       />
 
-      {/* Architectural Grid + Subtle Film Grain */}
-      <div className="absolute inset-0 bg-grid-ember opacity-45 [mask-image:radial-gradient(ellipse_at_center,black_25%,transparent_80%)]" />
+      {/* Crisp Architectural Grid + Static Micro Texture */}
+      <div className="absolute inset-0 bg-grid-ember opacity-40 [mask-image:radial-gradient(ellipse_at_center,black_22%,transparent_78%)]" />
       <div className="absolute inset-0 noise-overlay" />
 
-      {/* 3D Living Ember Glass Constellation */}
+      {/* Lightweight 60/120fps 3D Ember Constellation */}
       <Canvas
         camera={{ position: [0, 0, 8.5], fov: 56 }}
-        dpr={[1, 1.5]}
-        gl={{ antialias: true, alpha: true, toneMapping: THREE.ACESFilmicToneMapping }}
+        dpr={[1, 1.25]}
+        gl={{
+          antialias: false,
+          alpha: true,
+          powerPreference: "high-performance",
+          toneMapping: THREE.ACESFilmicToneMapping,
+        }}
       >
-        <ambientLight intensity={0.45} color="#fff4eb" />
-        <directionalLight position={[8, 6, 6]} intensity={1.8} color="#ffbe94" />
-        <pointLight position={[-6, -4, 4]} intensity={2.2} color="#ff5a1f" distance={18} />
-        <pointLight position={[5, 5, 2]} intensity={1.2} color="#ffffff" distance={16} />
+        <ambientLight intensity={0.48} color="#fff4eb" />
+        <directionalLight position={[8, 6, 6]} intensity={1.75} color="#ffbe94" />
+        <pointLight position={[-6, -4, 4]} intensity={2.0} color="#ff5a1f" distance={18} />
+        <pointLight position={[5, 5, 2]} intensity={1.1} color="#ffffff" distance={16} />
 
         <Sparkles
-          count={90}
-          scale={14}
+          count={42}
+          scale={13}
           size={2.2}
-          speed={0.35}
-          opacity={0.55}
+          speed={0.3}
+          opacity={0.5}
           color="#ff9b63"
         />
 
-        <NetworkNodes scrollProgress={scrollProgress} />
+        <NetworkNodes scrollRef={scrollRef} />
       </Canvas>
     </div>
   );

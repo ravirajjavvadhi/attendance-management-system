@@ -171,9 +171,21 @@ export default function PersonaRail() {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="glass-white rounded-[2.6rem] p-8 sm:p-12 md:p-16 text-[#140d09] relative overflow-hidden"
           >
-            {/* Subtle warm orb inside white slab */}
-            <div className="absolute -top-24 -right-24 w-80 h-80 rounded-full bg-[#ff6a26]/20 blur-3xl pointer-events-none" />
-            <div className="absolute -bottom-24 -left-24 w-72 h-72 rounded-full bg-orange-300/25 blur-3xl pointer-events-none" />
+            {/* Subtle warm radial glows (zero blur-3xl lag!) */}
+            <div
+              className="absolute -top-24 -right-24 w-96 h-96 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255,106,38,0.2) 0%, transparent 70%)",
+              }}
+            />
+            <div
+              className="absolute -bottom-24 -left-24 w-80 h-80 rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(253,186,116,0.24) 0%, transparent 70%)",
+              }}
+            />
 
             <div className="relative z-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
               {METRICS.map((m, idx) => (

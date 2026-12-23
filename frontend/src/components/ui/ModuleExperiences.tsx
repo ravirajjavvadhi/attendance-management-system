@@ -31,7 +31,13 @@ export default function ModuleExperiences() {
           >
             {/* Geometric sheen overlay */}
             <div className="absolute inset-0 bg-grid-ember opacity-30 pointer-events-none" />
-            <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[520px] h-[260px] rounded-full bg-white/30 blur-3xl pointer-events-none" />
+            <div
+              className="absolute -top-32 left-1/2 -translate-x-1/2 w-[560px] h-[300px] rounded-full pointer-events-none"
+              style={{
+                background:
+                  "radial-gradient(circle, rgba(255,255,255,0.34) 0%, transparent 70%)",
+              }}
+            />
 
             <div className="relative z-10 max-w-3xl mx-auto">
               <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/35 text-white text-[11px] font-mono font-bold uppercase tracking-[0.22em] mb-6">
@@ -72,7 +78,7 @@ export default function ModuleExperiences() {
       </section>
 
       {/* 5. Architectural Footer */}
-      <footer className="relative z-10 border-t border-white/10 bg-[#080504]/85 backdrop-blur-xl">
+      <footer className="relative z-10 border-t border-white/10 bg-[#080504]/95">
         <div className="max-w-7xl mx-auto px-5 md:px-8 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="flex items-center gap-3">
             <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-[#ff7a2f] to-[#b43b0b] flex items-center justify-center text-white font-[family-name:var(--font-display)] font-bold text-lg shadow-lg">

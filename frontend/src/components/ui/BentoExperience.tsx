@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useRef } from "react";
 import {
   ArrowUpRight,
   CalendarClock,
@@ -91,15 +91,14 @@ const ITEMS: BentoItem[] = [
 ];
 
 function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
-  const [pos, setPos] = useState({ x: 50, y: 50 });
-  const [hovering, setHovering] = useState(false);
+  const cardRef = useRef<HTMLDivElement>(null);
 
   const handleMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = cardRef.current;
+    if (!el) return;
     const rect = e.currentTarget.getBoundingClientRect();
-    setPos({
-      x: ((e.clientX - rect.left) / rect.width) * 100,
-      y: ((e.clientY - rect.top) / rect.height) * 100,
-    });
+    el.style.setProperty("--mx", `${((e.clientX - rect.left) / rect.width) * 100}%`);
+    el.style.setProperty("--my", `${((e.clientY - rect.top) / rect.height) * 100}%`);
   };
 
   const Icon = item.icon;
@@ -120,21 +119,19 @@ function SpotlightCard({ item, index }: { item: BentoItem; index: number }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 28 }}
+      ref={cardRef}
+      initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.65, delay: (index % 3) * 0.08 }}
+      viewport={{ once: true, amount: 0.15 }}
+      transition={{ duration: 0.5, delay: (index % 3) * 0.06 }}
       onMouseMove={handleMove}
-      onMouseEnter={() => setHovering(true)}
-      onMouseLeave={() => setHovering(false)}
-      className={`${item.span} ${surfaceClass} relative rounded-[2rem] p-7 overflow-hidden group transition-transform duration-300 hover:-translate-y-1.5 flex flex-col justify-between min-h-[240px]`}
+      className={`${item.span} ${surfaceClass} contain-layer relative rounded-[2rem] p-7 overflow-hidden group transition-transform duration-200 hover:-translate-y-1 flex flex-col justify-between min-h-[240px]`}
     >
-      {/* Cursor-tracking Spotlight */}
+      {/* Pure CSS Cursor-tracking Spotlight (Zero React re-renders!) */}
       <div
-        className="pointer-events-none absolute inset-0 transition-opacity duration-300"
+        className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
         style={{
-          opacity: hovering ? 1 : 0,
-          background: `radial-gradient(360px circle at ${pos.x}% ${pos.y}%, ${spotlightColor}, transparent 68%)`,
+          background: `radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), ${spotlightColor}, transparent 68%)`,
         }}
       />
 

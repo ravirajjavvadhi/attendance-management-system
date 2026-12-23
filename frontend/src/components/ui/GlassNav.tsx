@@ -16,7 +16,10 @@ export default function GlassNav() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40);
+    const onScroll = () => {
+      const next = window.scrollY > 40;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -25,10 +28,10 @@ export default function GlassNav() {
   return (
     <header className="fixed top-0 left-0 right-0 z-50 px-4 md:px-8 pt-4 md:pt-5 pointer-events-none">
       <div
-        className={`max-w-7xl mx-auto pointer-events-auto transition-all duration-500 rounded-full px-4 md:px-6 py-2.5 flex items-center justify-between ${
+        className={`max-w-7xl mx-auto pointer-events-auto transition-all duration-300 rounded-full px-4 md:px-6 py-2.5 flex items-center justify-between ${
           scrolled
-            ? "glass-pill-nav border-orange-400/25 shadow-[0_24px_60px_-16px_rgba(255,90,31,0.35)]"
-            : "bg-black/25 backdrop-blur-xl border border-white/10"
+            ? "glass-pill-nav border-orange-400/25 shadow-[0_18px_46px_-14px_rgba(255,90,31,0.32)]"
+            : "bg-[#0d0805]/75 border border-white/12"
         }`}
       >
         {/* Brand */}

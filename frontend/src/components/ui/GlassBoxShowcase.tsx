@@ -632,31 +632,9 @@ function GlassSlideCard({
           [1, 0],
         ]);
 
-  const rotateTrack =
-    index === 0
-      ? buildScrollTrack<number>([
-          [0, 0],
-          [end, -16],
-          [1, -16],
-        ])
-      : index === total - 1
-      ? buildScrollTrack<number>([
-          [0, 16],
-          [start, 16],
-          [1, 0],
-        ])
-      : buildScrollTrack<number>([
-          [0, 16],
-          [start, 16],
-          [center, 0],
-          [end, -16],
-          [1, -16],
-        ]);
-
   const x = useTransform(progress, xTrack.input, xTrack.output);
   const scale = useTransform(progress, scaleTrack.input, scaleTrack.output);
   const opacity = useTransform(progress, opacityTrack.input, opacityTrack.output);
-  const rotateY = useTransform(progress, rotateTrack.input, rotateTrack.output);
 
   const MockupComponent = MOCKUPS[index];
 
@@ -666,10 +644,8 @@ function GlassSlideCard({
         x,
         scale,
         opacity,
-        rotateY,
-        transformPerspective: 1400,
       }}
-      className="absolute inset-0 p-5 sm:p-7 will-change-transform"
+      className="absolute inset-0 p-5 sm:p-7 will-change-transform contain-layer"
     >
       <MockupComponent />
     </motion.div>
@@ -765,7 +741,7 @@ function NarrativeSlide({
         {mod.highlights.map((h) => (
           <span
             key={h}
-            className="px-3.5 py-1.5 rounded-full bg-white/[0.08] border border-white/15 text-xs font-medium text-white backdrop-blur-md"
+            className="px-3.5 py-1.5 rounded-full bg-white/[0.1] border border-white/15 text-xs font-medium text-white"
           >
             {h}
           </span>
@@ -812,10 +788,10 @@ export default function GlassBoxShowcase() {
     <section
       id="glass-stage"
       ref={containerRef}
-      className="relative z-10 w-full h-[460vh]"
+      className="relative z-10 w-full h-[340vh]"
     >
       {/* Sticky Pinned Viewport */}
-      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden px-5 md:px-8 pt-20 pb-8">
+      <div className="sticky top-0 h-screen w-full flex flex-col justify-center overflow-hidden px-5 md:px-8 pt-20 pb-8 contain-layer">
         <div className="max-w-7xl mx-auto w-full flex flex-col gap-6 md:gap-8">
           {/* Top Chapter Rail */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
@@ -828,7 +804,7 @@ export default function GlassBoxShowcase() {
               </span>
             </div>
 
-            <div className="flex flex-wrap items-center gap-1.5 bg-white/[0.06] backdrop-blur-xl border border-white/10 rounded-full p-1">
+            <div className="flex flex-wrap items-center gap-1.5 bg-[#120b08]/85 border border-white/12 rounded-full p-1">
               {STAGE_MODULES.map((m, idx) => (
                 <button
                   key={m.id}
@@ -862,11 +838,17 @@ export default function GlassBoxShowcase() {
 
             {/* Right SIGNATURE GLASS BOX */}
             <div className="lg:col-span-7 relative">
-              {/* Outer Molten Halo */}
-              <div className="absolute -inset-3 sm:-inset-5 rounded-[2.6rem] bg-gradient-to-tr from-[#ff5a1f]/40 via-white/15 to-[#ff8c42]/35 blur-2xl pointer-events-none" />
+              {/* Outer Molten Halo (fast CSS radial gradient — zero blur filter lag!) */}
+              <div
+                className="absolute -inset-8 rounded-[3rem] pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,90,31,0.34) 0%, rgba(255,140,66,0.12) 45%, transparent 72%)",
+                }}
+              />
 
               {/* Frosted White + Orange Glass Box Frame */}
-              <div className="relative rounded-[2.2rem] glass-white overflow-hidden border-2 border-white/80">
+              <div className="relative rounded-[2.2rem] glass-white overflow-hidden border-2 border-white/85 contain-layer">
                 {/* Chrome Top Bar */}
                 <div className="flex items-center justify-between px-5 sm:px-7 py-3.5 bg-gradient-to-r from-white/80 via-orange-50/70 to-white/80 border-b border-orange-950/10">
                   <div className="flex items-center gap-2">

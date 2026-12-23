@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -31,26 +31,33 @@ const barData = [78, 86, 91, 84, 95, 92, 97];
 
 export default function HeroOverlay() {
   const containerRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0 });
+  const tiltRef = useRef<HTMLDivElement>(null);
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
   });
 
-  const heroY = useTransform(scrollYProgress, [0, 1], [0, -70]);
+  const heroY = useTransform(scrollYProgress, [0, 1], [0, -64]);
   const heroOpacity = useTransform(scrollYProgress, [0, 0.78, 1], [1, 0, 0]);
-  const cardX = useTransform(scrollYProgress, [0, 1], [0, -60]);
-  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -4]);
+  const cardX = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const cardRotate = useTransform(scrollYProgress, [0, 1], [0, -3.5]);
 
+  // Direct DOM transform — zero React re-renders on mousemove!
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    const el = tiltRef.current;
+    if (!el) return;
     const rect = e.currentTarget.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({ x: py * -10, y: px * 12 });
+    el.style.transform = `perspective(1200px) rotateX(${py * -9}deg) rotateY(${px * 11}deg)`;
   };
 
-  const resetTilt = () => setTilt({ x: 0, y: 0 });
+  const resetTilt = () => {
+    if (tiltRef.current) {
+      tiltRef.current.style.transform = "perspective(1200px) rotateX(0deg) rotateY(0deg)";
+    }
+  };
 
   return (
     <section ref={containerRef} className="relative z-10 w-full pt-28 md:pt-36">
@@ -66,7 +73,7 @@ export default function HeroOverlay() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, ease: "easeOut" }}
-              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/[0.08] backdrop-blur-xl border border-orange-400/35 shadow-[0_0_30px_rgba(255,90,31,0.28)] mb-7"
+              className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#1a110b]/90 border border-orange-400/40 shadow-[0_0_24px_rgba(255,90,31,0.24)] mb-7"
             >
               <span className="relative flex h-2.5 w-2.5">
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#ff6a26] opacity-75" />
@@ -158,17 +165,25 @@ export default function HeroOverlay() {
             onMouseLeave={resetTilt}
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.9, y: 36 }}
+              ref={tiltRef}
+              initial={{ opacity: 0, scale: 0.92, y: 30 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
-              transition={{ duration: 0.9, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
               style={{
-                transform: `perspective(1200px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-                transition: "transform 0.22s ease-out",
+                transform: "perspective(1200px) rotateX(0deg) rotateY(0deg)",
+                transition: "transform 0.2s ease-out",
+                willChange: "transform",
               }}
               className="relative"
             >
-              {/* Glowing Back Halo */}
-              <div className="absolute -inset-4 rounded-[2.4rem] bg-gradient-to-br from-[#ff5a1f]/45 via-[#ff8c42]/20 to-white/25 blur-2xl pointer-events-none" />
+              {/* Crisp Radial Glow Halo (no expensive blur-2xl filter!) */}
+              <div
+                className="absolute -inset-8 rounded-[3rem] pointer-events-none"
+                style={{
+                  background:
+                    "radial-gradient(circle, rgba(255,90,31,0.34) 0%, rgba(255,140,66,0.12) 48%, transparent 72%)",
+                }}
+              />
 
               {/* Main White-Glass Hero Card */}
               <div className="relative glass-white rounded-[2rem] p-6 text-[#140d09] overflow-hidden">
@@ -259,7 +274,7 @@ export default function HeroOverlay() {
               </div>
 
               {/* Floating Micro Badge */}
-              <div className="hidden sm:flex items-center gap-2 absolute -bottom-5 -left-6 bg-[#120b08]/95 backdrop-blur-xl text-white border border-orange-400/40 rounded-2xl px-4 py-2.5 shadow-[0_20px_50px_-10px_rgba(0,0,0,0.7)] animate-float-slow">
+              <div className="hidden sm:flex items-center gap-2 absolute -bottom-5 -left-6 bg-[#120b08] text-white border border-orange-400/45 rounded-2xl px-4 py-2.5 shadow-[0_16px_38px_-10px_rgba(0,0,0,0.7)] animate-float-slow">
                 <Sparkles className="w-4 h-4 text-[#ff7a2f]" />
                 <span className="text-xs font-semibold">AI Shortage Shield Active</span>
               </div>
@@ -269,7 +284,7 @@ export default function HeroOverlay() {
       </div>
 
       {/* Infinite Kinetic Marquee */}
-      <div className="relative border-y border-orange-500/25 bg-[#0e0805]/80 backdrop-blur-xl overflow-hidden py-4">
+      <div className="relative border-y border-orange-500/25 bg-[#0e0805]/95 overflow-hidden py-4 contain-layer">
         <div className="animate-marquee items-center">
           {[...marqueeItems, ...marqueeItems].map((item, idx) => (
             <div
